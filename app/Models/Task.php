@@ -10,12 +10,14 @@ class Task extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title',
-        'description',
-        'due_at',
-        'completed_at',
-        'priority',
+        'user_id','title','description','due_at','completed_at','priority'
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
 
     protected $casts = [
         'due_at' => 'datetime',
